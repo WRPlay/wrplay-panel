@@ -5,12 +5,22 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import PanelDashboard from "./pages/PanelDashboard";
+import PanelDevices from "./pages/PanelDevices";
+import PanelStreams from "./pages/PanelStreams";
+import PanelDNS from "./pages/PanelDNS";
+import PanelCustomization from "./pages/PanelCustomization";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/panel"} component={PanelDashboard} />
+      <Route path={"/panel/devices"} component={PanelDevices} />
+      <Route path={"/panel/streams"} component={PanelStreams} />
+      <Route path={"/panel/dns"} component={PanelDNS} />
+      <Route path={"/panel/customization"} component={PanelCustomization} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

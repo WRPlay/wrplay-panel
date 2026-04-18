@@ -1,31 +1,56 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import { useLocation } from "wouter";
+import { useEffect } from "react";
 import { getLoginUrl } from "@/const";
-import { Streamdown } from 'streamdown';
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
+  const { user, loading, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
 
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  useEffect(() => {
+    if (isAuthenticated && user?.role === "admin") {
+      setLocation("/panel");
+    }
+  }, [isAuthenticated, user, setLocation]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent mx-auto mb-4"></div>
+          <p className="text-foreground">Carregando...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen bg-gradient-to-b from-background to-card flex flex-col items-center justify-center p-4">
+      <div className="text-center max-w-2xl">
+        <div className="w-24 h-24 bg-accent rounded-full flex items-center justify-center mx-auto mb-8">
+          <span className="text-4xl font-bold text-accent-foreground">WR</span>
+        </div>
+        <h1 className="text-5xl font-bold text-foreground mb-4">WR Play</h1>
+        <p className="text-xl text-muted-foreground mb-8">
+          Painel de Controle para Reprodutor de IPTV
+        </p>
+        {isAuthenticated && user?.role === "admin" ? (
+          <Button
+            onClick={() => setLocation("/panel")}
+            className="bg-accent hover:bg-accent/90 text-lg px-8 py-6"
+          >
+            Acessar Painel
+          </Button>
+        ) : (
+          <Button
+            onClick={() => window.location.href = getLoginUrl()}
+            className="bg-accent hover:bg-accent/90 text-lg px-8 py-6"
+          >
+            Fazer Login
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
