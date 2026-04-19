@@ -23,13 +23,13 @@
 - [ ] Implementar upload de imagens para logo e fundo
 
 ## App Desktop WR Play (Electron)
-- [ ] Configurar projeto Electron para Windows
-- [ ] Criar reprodutor de vídeo IPTV estilo Netflix
-- [ ] Implementar autenticação por MAC address e chave
-- [ ] Implementar sincronização com portal URL do painel
-- [ ] Implementar aplicação de personalização visual (logo, fundo)
-- [ ] Implementar controle de vencimento (bloqueio automático)
-- [ ] Implementar carregamento de listas M3U8/HLS/TS/MPEGTS
+- [x] Configurar projeto Electron para Windows
+- [x] Criar reprodutor de vídeo IPTV estilo Netflix
+- [x] Implementar autenticação por MAC address e chave
+- [x] Implementar sincronização com portal URL do painel
+- [x] Implementar aplicação de personalização visual (logo, fundo)
+- [x] Implementar controle de vencimento (bloqueio automático)
+- [x] Implementar carregamento de listas M3U8/HLS/TS/MPEGTS
 - [ ] Implementar suporte a senha para listas protegidas
 
 ## Hospedagem e Entrega
