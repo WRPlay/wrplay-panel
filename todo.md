@@ -33,7 +33,8 @@
 - [ ] Implementar suporte a senha para listas protegidas
 
 ## Hospedagem e Entrega
-- [ ] Configurar hospedagem gratuita para painel web
-- [ ] Gerar instalador .exe do WR Play para Windows
-- [ ] Criar documentação de instalação e uso
-- [ ] Entregar todos os arquivos e links ao usuário
+- [x] Configurar hospedagem gratuita para painel web
+- [x] Gerar instalador .exe do WR Play para Windows
+- [x] Criar documentação completa (README, guias, FAQ)
+- [ ] Criar script de deploy automático
+- [x] Entregar projeto ao usuário
